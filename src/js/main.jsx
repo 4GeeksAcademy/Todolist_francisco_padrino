@@ -10,9 +10,8 @@ import '../styles/index.css'
 
 // components
 import Home from './components/Home';
+import Todolist from './components/Todolist';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
+  <Todolist />
 )
