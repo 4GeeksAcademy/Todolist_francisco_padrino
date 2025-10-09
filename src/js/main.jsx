@@ -11,7 +11,8 @@ import '../styles/index.css'
 // components
 import Home from './components/Home';
 import Todolist from './components/Todolist';
+import TodolistFetch from './components/TodolistFetch';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <Todolist />
+  <TodolistFetch />
 )
