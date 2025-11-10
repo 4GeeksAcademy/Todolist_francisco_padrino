@@ -3,13 +3,23 @@ import { useEffect, useState} from "react"
 const TodolistFetch = () => {
     const [tareas, setTareas] = useState([]);
     const [tarea, setTarea] = useState("");
-
+    // definir el usuario siempre ante , porque se borra en la api
+    useEffect(() => {
+            fetch("https://playground.4geeks.com/todo/users/FranciscoPadrino",{
+                method:"POST",
+                headers:{'content-Type': 'application/json'},
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Se agregó el usuario correctamente",data)
+            })
+    },[])
     // cada vez que se monta  en mi app
     useEffect(() => {
             fetch("https://playground.4geeks.com/todo/users/FranciscoPadrino")
             .then(response => response.json())
             .then (data => {
-                console.log(data.todos);
+                //console.log(data.todos);
                 setTareas(data.todos);
             })
     },[])
@@ -59,6 +69,7 @@ const eliminirTarea = (id) => {
 
 const toggleBotonCerrar = (e) => {
     if (e.target.childNodes.length > 1){
+        console.log(e.target.childNodes);
         const botonCerrar =e.target.childNodes[2];
         if (botonCerrar.className.includes("d-none")) {
             botonCerrar.classList.remove("d-none");
@@ -67,8 +78,6 @@ const toggleBotonCerrar = (e) => {
         }
     }
 }
-
-
 
     return (
         <>
